@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reports — MediQueue Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .progress-item {
+      margin-bottom: 16px;
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      width: 100%;
+      background: var(--border);
+      height: 10px;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 5px;
+      transition: width 0.8s ease-in-out;
+    }
+    @media (max-width: 768px) {
+      .report-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="app-body">
+  <header class="topbar">
+    <div class="logo">🩺 MediQueue Admin</div>
+    <nav class="topnav">
+      <a href="admin-dashboard.html">Overview</a>
+      <!-- ADDED id="navSchedules" -->
+      <a href="schedules.html" id="navSchedules">Schedules</a>
+      <!-- ADDED id="navReports" -->
+      <a href="reports.html" class="active" id="navReports">Reports</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1>Clinic Analytics & Reports</h1>
+    <p class="subtitle">Historical data of all appointments booked in the system.</p>
+
+    <!-- Top Stat Cards -->
+    <div class="stats-grid">
+      <div class="stat-card"><span class="stat-label">Total Appointments</span><span class="stat-value" id="repTotal">—</span></div>
+      <div class="stat-card"><span class="stat-label">Total Completed</span><span class="stat-value" style="color: #10b981;" id="repCompleted">—</span></div>
+      <div class="stat-card"><span class="stat-label">Total Cancelled</span><span class="stat-value" style="color: #ef4444;" id="repCancelled">—</span></div>
+      <div class="stat-card"><span class="stat-label">Pending/Confirmed</span><span class="stat-value" style="color: #2563eb;" id="repPending">—</span></div>
+    </div>
+
+    <div class="report-grid">
+      <!-- Department Breakdown -->
+      <section class="card">
+        <h2>Appointments by Department</h2>
+        <p class="subtitle" style="font-size: 0.85rem;">Most popular departments</p>
+        <div id="deptContainer">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+
+      <!-- Doctor Breakdown -->
+      <section class="card">
+        <h2>Appointments by Doctor</h2>
+        <p class="subtitle" style="font-size: 0.85rem;">Busiest doctors</p>
+        <div id="docContainer">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>
+    async function loadReports() {
+      try {
+        const res = await fetch('api/get_reports.php');
+        const data = await res.json();
+
+        if (data.success) {
+          // Set Top Statistics 
+          document.getElementById('repTotal').textContent = data.totals.total || 0;
+          document.getElementById('repCompleted').textContent = data.totals.completed || 0;
+          document.getElementById('repCancelled').textContent = data.totals.cancelled || 0;
+          document.getElementById('repPending').textContent = data.totals.pending || 0;
+
+          // Calculate the highest count for percentage math
+          const maxDept = Math.max(...data.departments.map(d => parseInt(d.count)), 1);
+          const maxDoc = Math.max(...data.doctors.map(d => parseInt(d.count)), 1);
+
+          // show Departments
+          const deptHTML = data.departments.map(d => {
+            const percent = (d.count / maxDept) * 100;
+            return `
+              <div class="progress-item">
+                <div class="progress-labels">
+                  <span style="text-transform: capitalize;">${d.department || 'Unknown'}</span>
+                  <span>${d.count}</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: ${percent}%;"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          document.getElementById('deptContainer').innerHTML = deptHTML;
+
+          // show Doctors
+          const docHTML = data.doctors.map(d => {
+            const percent = (d.count / maxDoc) * 100;
+            return `
+              <div class="progress-item">
+                <div class="progress-labels">
+                  <span>${d.doctor}</span>
+                  <span>${d.count}</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: ${percent}%; background: #10b981;"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          document.getElementById('docContainer').innerHTML = docHTML;
+        }
+      } catch (err) {
+        console.error("Error loading reports:", err);
+      }
+    }
+
+    loadReports();
+  </script>
+</body>
+</html>

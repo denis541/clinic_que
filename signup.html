@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediQueue — Register</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="auth-brand">
+      <div class="logo">🩺 MediQueue</div>
+      <h1>Join MediQueue</h1>
+      <p>Register once, book appointments anytime, and skip the paper queue.</p>
+    </div>
+
+    <form id="signupForm" class="auth-form" novalidate>
+      <h2>Create Account</h2>
+
+      <div class="form-row two-col">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName" placeholder="Jane" required>
+          <span class="error-msg" id="firstNameError"></span>
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+          <span class="error-msg" id="lastNameError"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="signupEmail">Email Address</label>
+        <input type="email" id="signupEmail" name="email" placeholder="you@example.com" required>
+        <span class="error-msg" id="signupEmailError"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+254 700 000 000" required>
+        <span class="error-msg" id="phoneError"></span>
+      </div>
+
+      <div class="form-row two-col">
+        <div class="form-group">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob" required>
+          <span class="error-msg" id="dobError"></span>
+        </div>
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender" required>
+            <option value="">Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+          <span class="error-msg" id="genderError"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="signupPassword">Password</label>
+        <div class="password-wrap">
+          <input type="password" id="signupPassword" name="password" placeholder="Min. 8 characters" required>
+          <button type="button" class="toggle-pass" onclick="togglePassword('signupPassword', this)">👁</button>
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <span class="hint" id="strengthText">Enter a password</span>
+        <span class="error-msg" id="signupPasswordError"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" required>
+        <span class="error-msg" id="confirmPasswordError"></span>
+      </div>
+
+      <label class="checkbox">
+        <input type="checkbox" id="terms" required>
+        I agree to the <a href="#" class="link">Terms & Privacy Policy</a>
+      </label>
+      <span class="error-msg" id="termsError"></span>
+
+      <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+
+      <p class="auth-footer">
+        Already have an account? <a href="index.html" class="link">Sign in</a>
+      </p>
+    </form>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
+<script>
+document.getElementById('signupForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = {
+    firstName: document.getElementById('firstName').value,
+    lastName: document.getElementById('lastName').value,
+    email: document.getElementById('signupEmail').value,
+    phone: document.getElementById('phone').value,
+    dob: document.getElementById('dob').value,
+    gender: document.getElementById('gender').value,
+    password: document.getElementById('signupPassword').value
+  };
+  const res = await fetch('api/register.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  const result = await res.json();
+  if (result.success) {
+    alert('Success! Account created.');
+    window.location.href = 'index.html';
+  } else {
+    alert('Error: ' + result.message);
+  }
+});
+</script>

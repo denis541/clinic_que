@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nurse Dashboard — MediQueue</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-body">
+  <header class="topbar">
+    <div class="logo">🩺 MediQueue Nurse</div>
+    <nav class="topnav">
+      <a href="nurse-dashboard.html" class="active">Assigned Rooms</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1>Nurse Dashboard</h1>
+    <p class="subtitle">Assign waiting patients to consultation rooms.</p>
+
+    <div class="stats-grid">
+      <div class="stat-card"><span class="stat-label">Total Appointments Today</span><span class="stat-value" id="statTotal">—</span></div>
+      <div class="stat-card"><span class="stat-label">Patients Waiting</span><span class="stat-value highlight" id="statQueue">—</span></div>
+    </div>
+
+    <section class="card">
+      <h2>Patient Flow</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Queue#</th><th>Patient</th><th>Doctor</th><th>Time</th><th>Status</th><th>Room Assignment</th></tr>
+        </thead>
+        <tbody id="nurseTableBody">
+          <!-- filled by JS  logic from the nurse.js file-->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/nurse.js"></script>
+</body>
+</html>

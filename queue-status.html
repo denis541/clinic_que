@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Queue — MediQueue</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-body">
+  <header class="topbar">
+    <div class="logo">🩺 MediQueue</div>
+    <nav class="topnav">
+      <a href="patient-dashboard.html">Dashboard</a>
+      <a href="book-appointment.html">Book</a>
+      <a href="queue-status.html" class="active">Live Queue</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1>Live Queue Status</h1>
+    <p class="subtitle">Updates automatically every 15 seconds.</p>
+
+    <div class="queue-hero">
+      <div class="queue-now">
+        <span class="label">NOW SERVING</span>
+        <span class="big-num" id="nowServing">—</span>
+        <span class="desk" id="roomNumberText">Consultation Room</span>
+      </div>
+      <div class="queue-mine">
+        <span class="label">YOUR NUMBER</span>
+        <span class="big-num accent" id="myNumber">—</span>
+        <span class="desk" id="myStatus">No active appointment</span>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Queue Overview</h2>
+      <div class="queue-list" id="queueList">
+        <!-- filled by js -->
+      </div>
+    </section>
+
+    <p class="live-indicator"><span class="dot"></span> Live</p>
+  </main>
+
+ <script src="js/auth.js"></script>
+  <!-- this part will force the browser to load the new file-->
+  <script src="js/queue.js?v=2"></script>
+</body>
+</html>

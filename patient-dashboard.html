@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Dashboard — MediQueue</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-body">
+  <header class="topbar">
+    <div class="logo">🩺 MediQueue</div>
+    <nav class="topnav">
+      <a href="patient-dashboard.html" class="active">Dashboard</a>
+      <a href="book-appointment.html">Book</a>
+      <a href="queue-status.html">Live Queue</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1>Hello, <span id="patientName">Patient</span></h1>
+    <p class="subtitle">Patient Dashboard</p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Upcoming Appointment</span>
+        <span class="stat-value" id="nextAppt">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Your Queue Number</span>
+        <span class="stat-value highlight" id="queueNumber">—</span>
+      </div>
+      
+    </div>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>My Appointments</h2>
+        <a href="book-appointment.html" class="btn btn-primary btn-sm">+ New Appointment</a>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Date</th><th>Time</th><th>Doctor</th><th>Department</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="appointmentsBody">
+          <!-- filled by js logic from the js files above -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/appointment.js"></script>
+</body>
+</html>

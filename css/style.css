@@ -1,0 +1,571 @@
+/* =========================================
+   Reset & Base
+   ========================================= */
+*, 
+*::before, 
+*::after { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #10b981;
+    --bg: #dad9d3;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #ef4444;
+    --radius: 12px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.55;
+    min-height: 100vh;
+}
+
+a { 
+    color: var(--primary); 
+    text-decoration: none; 
+}
+
+a:hover { 
+    text-decoration: underline; 
+    color: var(--danger);
+}
+
+.link { 
+    color: var(--primary); 
+    font-weight: 500; 
+}
+
+/* =========================================
+   Auth Pages
+   ========================================= */
+.auth-body {
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    background: linear-gradient(135deg, #f1f1f1 0%, #d2cfcf 100%);
+    padding: 24px;
+}
+
+.auth-container {
+    display: grid; 
+    grid-template-columns: 1fr 1fr;
+    max-width: 860px; 
+    width: 100%;
+    background: var(--card);
+    border-radius: 20px; 
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.auth-brand {
+   
+    background: linear-gradient(145deg, #132653 0%, #1b3fa1 50%, #17b7e3 100%);
+    color: #fff; 
+    padding: 48px 40px;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+.auth-brand::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+    pointer-events: none;
+}
+.auth-brand .logo { 
+    font-size: 1.9rem; 
+    font-weight: 800; 
+    margin-bottom: 24px; 
+    
+}
+
+.auth-brand h1 { 
+    font-size: 1.rem; 
+    margin-bottom: 12px; 
+}
+
+.auth-brand p { 
+    opacity: 0.9; 
+    font-size: 0.95rem; 
+}
+
+.auth-form { 
+    padding: 40px; 
+}
+
+.auth-form h2 { 
+    font-size: 1.1rem; 
+    margin-bottom: 24px; 
+}
+
+.auth-form .grid oup { 
+    margin-bottom: 16px; 
+}
+
+.form-group label { 
+    display: block; 
+    font-size: 0.85rem; 
+    font-weight: 600; 
+    margin-bottom: 6px; 
+    color: var(--muted); 
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%; 
+    padding: 11px 14px;
+    border: 1.5px solid var(--border); 
+    border-radius: 10px;
+    font-size: 0.95rem; 
+    font-family: inherit;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    outline: none; 
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-row { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 16px; 
+    gap: 20px; 
+}
+
+.form-row.two-col { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+}
+
+.checkbox { 
+    display: flex; 
+    align-items: center; 
+    gap: 6px; 
+    font-size: 0.85rem; 
+    color: var(--muted); 
+}
+
+.password-wrap { 
+    position: relative; 
+}
+
+.toggle-pass {
+    position: absolute; 
+    right: 10px; 
+    top: 50%; 
+    transform: translateY(-50%);
+    background: none; 
+    border: none; 
+    cursor: pointer; 
+    font-size: 1rem;
+}
+
+.error-msg { 
+    display: block; 
+    color: var(--danger); 
+    font-size: 0.78rem; 
+    margin-top: 4px; 
+    min-height: 14px; 
+}
+
+.hint { 
+    font-size: 0.78rem; 
+    color: var(--muted); 
+}
+
+.strength-bar { 
+    height: 5px; 
+    background: var(--border); 
+    border-radius: 3px; 
+    margin-top: 6px; 
+    overflow: hidden; 
+}
+
+.strength-fill { 
+    height: 100%; 
+    width: 0; 
+    background: var(--danger); 
+    transition: all .3s; 
+}
+
+/* =========================================
+   Buttons
+   ========================================= */
+.btn {
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center;
+    padding: 11px 20px; 
+    border-radius: 10px; 
+    border: none;
+    font-size: 0.95rem; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: background .2s;
+}
+
+.btn-primary { 
+    background: var(--primary); 
+    color: #fff; 
+}
+
+.btn-primary:hover { 
+    background: var(--primary-dark); 
+}
+
+.btn-block { 
+    width: 100%; 
+}
+
+.btn-sm { 
+    padding: 6px 12px; 
+    font-size: 0.82rem; 
+}
+
+.btn-logout { 
+    background: transparent; 
+    border: 1.5px solid var(--border); 
+    border-radius: 8px; 
+    padding: 6px 14px; 
+    cursor: pointer; 
+    font-weight: 500; 
+}
+
+.btn-logout:hover{
+    color: var(--danger);
+}
+.auth-footer { 
+    text-align: center; 
+    margin-top: 18px; 
+    font-size: 0.9rem; 
+    color: var(--muted); 
+}
+
+
+/* =========================================
+   App Pages & Layout
+   ========================================= */
+.topbar {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 14px 32px; 
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky; 
+    top: 0; 
+    z-index: 10;
+}
+
+.topbar .logo { 
+    font-weight: 700; 
+    font-size: 1.1rem; 
+    color: var(--primary); 
+}
+
+.topnav { 
+    display: flex; 
+    align-items: center; 
+    gap: 22px; 
+}
+
+.topnav a { 
+    color: var(--muted); 
+    font-weight: 500; 
+    font-size: 0.92rem; 
+}
+
+.topnav a.active, 
+.topnav a:hover { 
+    color: var(--primary); 
+    text-decoration: none; 
+}
+
+.page { 
+    max-width: 1100px; 
+    margin: 0 auto; 
+    padding: 32px 24px 60px; 
+}
+
+.page.narrow { 
+    max-width: 640px; 
+}
+
+.page h1 { 
+    font-size: 1.7rem; 
+    margin-bottom: 4px; 
+}
+
+.subtitle { 
+    color: var(--muted); 
+    margin-bottom: 24px; 
+}
+
+/* =========================================
+   Dashboard Cards & Stats
+   ========================================= */
+.stats-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 16px; 
+    margin-bottom: 28px; 
+}
+
+.stat-card {
+    background: var(--card); 
+    border-radius: var(--radius);
+    padding: 20px; 
+    box-shadow: var(--shadow);
+    display: flex; 
+    flex-direction: column; 
+    gap: 6px;
+}
+
+.stat-label { 
+    font-size: 0.82rem; 
+    color: var(--muted); 
+}
+
+.stat-value { 
+    font-size: 1.5rem; 
+    font-weight: 700; 
+}
+
+.stat-value.highlight { 
+    color: var(--accent); 
+}
+
+.card { 
+    background: var(--card); 
+    border-radius: var(--radius); 
+    box-shadow: var(--shadow); 
+    padding: 24px; 
+    margin-bottom: 24px; 
+}
+
+.card-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 16px; 
+}
+
+.card h2 { 
+    font-size: 1.15rem; 
+    margin-bottom: 4px; 
+}
+
+/* =========================================
+   Tables & Badges
+   ========================================= */
+.data-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    font-size: 0.9rem; 
+}
+
+.data-table th, 
+.data-table td { 
+    text-align: left; 
+    padding: 12px 10px; 
+    border-bottom: 1px solid var(--border); 
+}
+
+.data-table th { 
+    color: var(--muted); 
+    font-weight: 600; 
+    font-size: 0.8rem; 
+    text-transform: uppercase; 
+    letter-spacing: 0.03em; 
+}
+
+.data-table tr:hover td { 
+    background: #f8fafc; 
+}
+
+.badge { 
+    padding: 3px 10px; 
+    border-radius: 999px; 
+    font-size: 0.75rem; 
+    font-weight: 600; 
+}
+
+/*status color*/
+/* Confirmed: Green */
+.badge.confirmed { 
+    background: #d1fae5; 
+    color: #065f46; 
+}
+
+/* Completed: Blue */
+.badge.completed { 
+    background: #dbeafe; 
+    color: #1e40af; 
+}
+
+/* Waiting: Orange */
+.badge.waiting { 
+    background: #fef3c7; 
+    color: #92400e; 
+}
+
+/* Cancelled: Red (Optional, but looks professional) */
+.badge.cancelled { 
+    background: #fee2e2; 
+    color: #951313; 
+}
+
+.note { 
+    font-size: 0.82rem; 
+    color: var(--muted); 
+    text-align: center; 
+    margin-top: 12px; 
+}
+
+/* =========================================
+   Queue Page
+   ========================================= */
+.queue-hero { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 24px; /* Increased gap between the two cards */
+    margin-bottom: 36px; 
+}
+
+.queue-now, 
+.queue-mine {
+    background: var(--card); 
+    border-radius: var(--radius);
+    padding: 60px 40px; /* INCREASED from 32px to make the card taller and wider */
+    box-shadow: var(--shadow); 
+    text-align: center;
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    gap: 16px; /* Increased gap between the label, number, and desk text */
+}
+
+/* Premium Dark Slate Gradient for "Now Serving" */
+.queue-now { 
+    background: linear-gradient(135deg, #1547ab, #071b37); 
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2); 
+}
+
+.queue-now .label, 
+.queue-mine .label { 
+    font-size: 0.85rem; /* Slightly larger label */
+    letter-spacing: 0.15em; 
+    opacity: 0.85; 
+    font-weight: 800; 
+}
+
+/* Make the Now Serving number pop against the dark background */
+.queue-now .big-num {
+    color: #38bdf8; 
+    text-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+}
+
+.big-num { 
+    font-size: 3.5rem; 
+    font-weight: 800; 
+    line-height: 1; 
+    letter-spacing: 0.02em; 
+    min-height: 3.5rem; /* Ensures the box doesn't collapse when empty */
+    display: block;
+}
+
+.big-num.accent { 
+    color: var(--accent); 
+}
+.desk { 
+    font-size: 1rem; /* Slightly larger text */
+    opacity: 0.85; 
+    font-weight: 500;
+}
+
+.queue-list { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+}
+
+.queue-item {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 14px 16px; 
+    border-radius: 10px; 
+    border: 1px solid var(--border);
+    transition: all 0.2s ease-in-out;
+}
+
+/* Light, clean highlight for the active patient in the list */
+.queue-item.current { 
+    background: #eff6ff; 
+    border-color: #3b82f6; 
+    border-left: 4px solid #3b82f6; /* Adds a professional accent line */
+    font-weight: 600;
+}
+
+.queue-item .q-num { 
+    font-weight: 700; 
+    font-size: 1.05rem; 
+    width: 70px; 
+}
+
+.queue-item .q-name { 
+    flex: 1; 
+}
+
+.queue-item .q-status { 
+    font-size: 0.8rem; 
+    color: var(--muted); 
+}
+
+.live-indicator { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    color: var(--muted); 
+    font-size: 0.85rem; 
+    margin-top: 12px; 
+}
+
+.dot { 
+    width: 9px; 
+    height: 9px; 
+    border-radius: 50%; 
+    background: var(--accent); 
+    animation: pulse 1.4s infinite; 
+}
+
+@keyframes pulse { 
+    0%, 100% { opacity: 1; } 
+    50% { opacity: 0.3; } 
+}

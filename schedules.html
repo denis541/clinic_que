@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Schedules — MediQueue Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* this is a Small inline styles just for this page */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      background: var(--card);
+      padding: 16px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .filter-bar input[type="date"] {
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .filter-bar input[type="date"]:focus {
+      border-color: var(--primary);
+    }
+    .doctor-group {
+      margin-bottom: 32px;
+    }
+    .doctor-header {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    .time-col { font-weight: 600; width: 100px; }
+  </style>
+</head>
+<body class="app-body">
+  <header class="topbar">
+    <div class="logo">🩺 MediQueue Admin</div>
+    <nav class="topnav">
+      <a href="admin-dashboard.html">Overview</a>
+      <a href="schedules.html" class="active" id="navSchedules">Schedules</a>
+      <a href="reports.html" id="navReports">Reports</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1>Clinic Schedules</h1>
+    <p class="subtitle">View and manage appointments by date.</p>
+
+    <div class="filter-bar">
+      <label for="scheduleDate" style="font-weight: 600; color: var(--muted);">Select Date:</label>
+      <input type="date" id="scheduleDate" onchange="loadSchedule()">
+      <span id="loadingText" style="color: var(--primary); font-weight: 500; display: none;">Loading...</span>
+    </div>
+
+    <div id="scheduleContainer">
+      <!-- Content is injected by JS here from the queue.js file-->
+    </div>
+  </main>
+
+  <!-- 1. Load Authentication first so the site can know who is logged in -->
+  <script src="js/auth.js"></script>
+  
+  <!-- 2. Load the page-specific logic -->
+  <script>
+    // Set today's date on load
+    const datePicker = document.getElementById('scheduleDate');
+    const today = new Date().toISOString().split('T')[0];
+    datePicker.value = today;
+
+    async function loadSchedule() {
+      const selectedDate = datePicker.value;
+      const container = document.getElementById('scheduleContainer');
+      const loading = document.getElementById('loadingText');
+      
+      container.innerHTML = ''; // Clear old data
+      loading.style.display = 'inline';
+
+      try {
+        const res = await fetch(`api/get_schedules.php?date=${selectedDate}`);
+        const data = await res.json();
+        
+        loading.style.display = 'none';
+
+        if (!data.success || data.appointments.length === 0) {
+          container.innerHTML = `
+            <div class="card" style="text-align: center; color: var(--muted); padding: 40px;">
+              <p style="font-size: 2rem; margin-bottom: 10px;">📅</p>
+              <p>No appointments scheduled for this date.</p>
+            </div>`;
+          return;
+        }
+
+        // Group appointments by Doctor
+        const groupedByDoctor = {};
+        data.appointments.forEach(appt => {
+          if (!groupedByDoctor[appt.doctor_name]) {
+            groupedByDoctor[appt.doctor_name] = [];
+          }
+          groupedByDoctor[appt.doctor_name].push(appt);
+        });
+
+        // show each doctor's schedule
+        let html = '';
+        for (const [doctor, appts] of Object.entries(groupedByDoctor)) {
+          html += `
+            <div class="card doctor-group">
+              <div class="doctor-header">${doctor} (${appts.length} patients)</div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Time</th><th>Queue#</th><th>Patient</th><th>Phone</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  ${appts.map(a => `
+                    <tr>
+                      <td class="time-col">${a.appt_time}</td>
+                      <td><strong>${a.queue_number || '—'}</strong></td>
+                      <td>${a.first_name} ${a.last_name}</td>
+                      <td>${a.phone || '—'}</td>
+                      <td><span class="badge ${a.status === 'Confirmed' ? 'confirmed' : 'completed'}">${a.status}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+        
+        container.innerHTML = html;
+
+      } catch (err) {
+        loading.style.display = 'none';
+        container.innerHTML = `<div class="card" style="color: red;">Error loading schedule. Check console.</div>`;
+        console.error(err);
+      }
+    }
+
+    // Load today's schedule immediately
+    loadSchedule();
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard — MediQueue</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-body">
+  <header class="topbar">
+    <div class="logo">🩺 MediQueue Admin</div>
+    <nav class="topnav">
+      <a href="admin-dashboard.html" class="active">Overview</a>
+      <a href="schedules.html" id="navSchedules">Schedules</a>
+      <a href="reports.html" id="navReports">Reports</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1>Administrator Dashboard</h1>
+    <p class="subtitle">Monitor today's appointments and queue.</p>
+
+    <div class="stats-grid">
+      <div class="stat-card"><span class="stat-label">Today's Appointments</span><span class="stat-value" id="statTotal">—</span></div>
+      <div class="stat-card"><span class="stat-label">In Queue</span><span class="stat-value highlight" id="statQueue">—</span></div>
+      <div class="stat-card"><span class="stat-label">Completed</span><span class="stat-value" id="statCompleted">—</span></div>
+    </div>
+
+    <section class="card">
+      <h2>Scheduled Appointments</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Queue#</th><th>Patient</th><th>Doctor</th><th>Time</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="adminTableBody">
+          <!-- filled by the javascript logic -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

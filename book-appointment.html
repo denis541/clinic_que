@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Appointment — MediQueue</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-body">
+  <header class="topbar">
+    <div class="logo">🩺 MediQueue</div>
+    <nav class="topnav">
+      <a href="patient-dashboard.html">Dashboard</a>
+      <a href="book-appointment.html" class="active">Book</a>
+      <a href="queue-status.html">Live Queue</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="page narrow">
+    <h1>Book an Appointment</h1>
+    <p class="subtitle">Choose a department, doctor, and time slot.</p>
+
+    <form id="bookingForm" class="card">
+        <div class="form-group">
+        <label for="department">Department</label>
+        <select id="department" required>
+          <option value="">Select department</option>
+          <option value="general">General Medicine</option>
+          <option value="pediatrics">Pediatrics</option>
+          <option value="cardiology">Cardiology</option>
+          <option value="dermatology">Dermatology</option>
+          <option value="dental">Dental</option>
+          <option value="gynecology">Gynecology & Obstetrics</option>
+          <option value="orthopedics">Orthopedics</option>
+          <option value="neurology">Neurology</option>
+          <option value="ophthalmology">Ophthalmology (Eye Care)</option>
+          <option value="psychiatry">Psychiatry & Mental Health</option>
+          <option value="physiotherapy">Physiotherapy</option>
+          <option value="radiology">Radiology (Imaging)</option>
+          <option value="urology">Urology</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="doctor">Doctor</label>
+        <select id="doctor" required disabled>
+          <option value="">Select department first</option>
+        </select>
+      </div>
+
+
+      <div class="form-row two-col">
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="form-group">
+          <label for="time">Time Slot</label>
+          <select id="time" required>
+            <option value="">Select slot</option>
+            <option value="08:00">08:00 AM</option>
+            <option value="09:00">09:00 AM</option>
+            <option value="10:00">10:00 AM</option>
+            <option value="11:00">11:00 AM</option>
+            <option value="14:00">02:00 PM</option>
+            <option value="15:00">03:00 PM</option>
+            <option value="16:00">04:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="reason">Reason / Notes</label>
+        <textarea id="reason" rows="3" placeholder="Briefly describe your symptoms..."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Confirm Appointment</button>
+      <p class="note">A queue number will be generated automatically for your visit.</p>
+    </form>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/appointment.js"></script>
+</body>
+</html>
