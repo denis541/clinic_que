@@ -1,15 +1,4 @@
 <?php
-// ============================================================
-// SHARED DB CONNECTION — FILE CONTENTS
-//  1. RESPONSE HEADERS          (JSON + CORS)
-//  2. PREFLIGHT HANDLER         (OPTIONS -> exit)
-//  3. DATABASE CONNECTION       (credentials + connect)
-//  4. JSON BODY HELPER          (body_json())
-// ============================================================
-
-// ============================================================
-// 1. RESPONSE HEADERS (JSON + CORS)
-// ============================================================
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Headers: Content-Type');
